@@ -12,9 +12,9 @@ Implement the base repository
 
     public class SampleDataEntityRepository : BaseRepository<YourCustomDataContext, SimpleDataEntity>, ISampleDataEntityRepository
     {
-        public SampleDataEntityRepository(IDatabaseFactory<YourCustomDataContext> dbFactory)
+        public SampleDataEntityRepository(IDatabaseFactory<YourCustomDataContext> dbFactory) : base(factory.GetNewDbContext())
         {
-            Context = dbFactory.GetNewDbContext();
+
         }
 
         //This is where custom query stuff will go.
